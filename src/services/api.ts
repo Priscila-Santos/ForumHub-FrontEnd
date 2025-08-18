@@ -1,5 +1,16 @@
-import axios from "axios";
+import axios from 'axios'
 
 export const api = axios.create({
-  baseURL: "http://localhost:8081", // URL do backend Spring Boot
-});
+  baseURL: import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL
+    : '/api',
+})
+
+// interceptor para injetar o JWT no header
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem('jwt')
+  if (token && config.headers) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
