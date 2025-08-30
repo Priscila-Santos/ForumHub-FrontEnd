@@ -7,8 +7,7 @@ export interface StatsDTO {
   totalRespostas: number;
 }
 
-
-export function fetchStats() {
-  return api.get<StatsDTO[]>('/topicos/stats').then(res => res.data)
+export function fetchStats() { 
+  return api.get<StatsDTO[]>('/topicos/stats')
+    .then(res => res.data)
 }
-

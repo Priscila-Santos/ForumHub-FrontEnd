@@ -1,16 +1,20 @@
 import axios from 'axios'
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL
-    ? import.meta.env.VITE_API_URL
-    : '/api',
+  baseURL: '/api',
+  withCredentials: true,    // se precisar enviar cookies ou sessão
 })
 
-// interceptor para injetar o JWT no header
+
 api.interceptors.request.use(config => {
-  const token = localStorage.getItem('jwt')
-  if (token && config.headers) {
-    config.headers.Authorization = `Bearer ${token}`
+  // Se for rota de login ou registro, não anexa token
+  if (config.url?.endsWith('/login') || config.url?.endsWith('/usuario')) {
+    return config;
   }
-  return config
-})
+
+  const token = localStorage.getItem('jwt');
+  if (token && config.headers) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});

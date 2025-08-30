@@ -2,15 +2,18 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import Register from "./pages/Register";
 import { Login } from "./pages/Login";
 import Home from "./pages/Home";
+import TopicsByCategory from "./pages/TopicsByCategory";
 
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Navigate to="/register" />} />
+        <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/home" element={<Home />} />
+        <Route path="/topicos" element={<TopicsByCategory />} />
+      
       </Routes>
     </Router>
   );
